@@ -1,0 +1,56 @@
+{
+  "number": "08",
+  "kicker": "Food stores",
+  "headline": "Grocery card spending grew even faster",
+  "tiles": [
+    {
+      "value": "17.3",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "food & beverage stores",
+      "color": "copper"
+    },
+    {
+      "value": "9.9",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "restaurants & cafés",
+      "color": "green"
+    }
+  ],
+  "chart": {
+    "title": "Weekly card spending · ﷼ billion",
+    "money": true,
+    "bars": [
+      {
+        "label": "Restaurant '25",
+        "value": 1.556,
+        "display": "1.56"
+      },
+      {
+        "label": "Restaurant '26",
+        "value": 1.71,
+        "display": "1.71"
+      },
+      {
+        "label": "Food store '25",
+        "value": 1.8,
+        "display": "1.80"
+      },
+      {
+        "label": "Food store '26",
+        "value": 2.112,
+        "display": "2.11"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Home meals compete for the same riyal.",
+    "Know why guests choose you over the fridge."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "15–21 Nov 2026 vs 16–22 Nov 2025"
+  ]
+}

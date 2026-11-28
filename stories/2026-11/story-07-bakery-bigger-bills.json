@@ -1,0 +1,55 @@
+{
+  "number": "07",
+  "kicker": "Bakeries",
+  "headline": "Fewer bakery payments, bigger bills",
+  "tiles": [
+    {
+      "value": "37.9",
+      "riyal": true,
+      "label": "avg bakery bill",
+      "color": "copper"
+    },
+    {
+      "value": "12",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "vs a year ago",
+      "color": "green"
+    }
+  ],
+  "chart": {
+    "title": "Average card bill · ﷼ per payment",
+    "money": true,
+    "bars": [
+      {
+        "label": "Restaurant '25",
+        "value": 28.56,
+        "display": "28.6"
+      },
+      {
+        "label": "Restaurant '26",
+        "value": 28.9,
+        "display": "28.9"
+      },
+      {
+        "label": "Bakery '25",
+        "value": 33.73,
+        "display": "33.7"
+      },
+      {
+        "label": "Bakery '26",
+        "value": 37.87,
+        "display": "37.9"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Bakery payments fell 8.8%, spending rose 2.4%.",
+    "Watch bill size as closely as footfall."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "15–21 Nov 2026 vs 16–22 Nov 2025"
+  ]
+}

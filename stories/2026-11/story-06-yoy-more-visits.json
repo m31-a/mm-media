@@ -1,0 +1,22 @@
+{
+  "number": "06",
+  "kicker": "Year on year",
+  "headline": "Restaurant card spending is up 9.9%",
+  "tiles": [
+    { "value": "9.9", "prefix": "+", "suffix": "%", "label": "card spending", "color": "copper" },
+    { "value": "8.6", "prefix": "+", "suffix": "%", "label": "card payments", "color": "green" }
+  ],
+  "chart": {
+    "title": "Restaurants & cafés · weekly ﷼ billion",
+    "money": true,
+    "bars": [
+      { "label": "9–15 Nov 25", "value": 1.617, "display": "1.62" },
+      { "label": "16–22 Nov 25", "value": 1.556, "display": "1.56" },
+      { "label": "8–14 Nov 26", "value": 1.841, "display": "1.84" },
+      { "label": "15–21 Nov 26", "value": 1.710, "display": "1.71" }
+    ],
+    "highlight": 3
+  },
+  "takeaway": ["The average bill barely moved: ﷼28.6 → ﷼28.9.", "Growth came from more visits, not bigger bills."],
+  "source": ["Source: Saudi Central Bank (SAMA), weekly POS,", "15–21 Nov 2026 vs 16–22 Nov 2025"]
+}
