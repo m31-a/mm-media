@@ -1,1 +1,0 @@
-{ "name": "mm-story", "private": true, "type": "module", "dependencies": { "three": "0.169.0", "playwright": "1.48.2" } }
