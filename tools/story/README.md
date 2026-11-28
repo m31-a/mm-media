@@ -1,1 +1,1 @@
-Animated glass-style story template (5 s, 2160×3840). `node render.mjs spec.json out 2` → out.mp4 + out.png. See example-spec.json and ../../WEEKLY-TASK.md.
+Animated glass-style story template (5 s, 1080×1920 at scale 1; 2160×3840 at scale 2). Weekly task uses scale 1, one render at a time: `node render.mjs spec.json out 1` → out.mp4 + out.png. See example-spec.json and ../../WEEKLY-TASK.md.
