@@ -1,0 +1,22 @@
+{
+  "number": "05",
+  "kicker": "Every second",
+  "headline": "Saudi restaurants & cafés take in",
+  "tiles": [
+    { "value": "106", "label": "card payments", "color": "copper" },
+    { "value": "3,123", "riyal": true, "label": "in spending", "color": "green" }
+  ],
+  "chart": {
+    "title": "Weekly card spending · ﷼ billion",
+    "money": true,
+    "bars": [
+      { "label": "11–17 Oct", "value": 1.646, "display": "1.65" },
+      { "label": "18–24 Oct", "value": 1.570, "display": "1.57" },
+      { "label": "25–31 Oct", "value": 1.900, "display": "1.90" },
+      { "label": "1–7 Nov", "value": 1.889, "display": "1.89" }
+    ],
+    "highlight": 3
+  },
+  "takeaway": ["At about ﷼29 a bill, this is a volume game.", "Track payments per hour, not just daily sales."],
+  "source": ["Source: Saudi Central Bank (SAMA),", "weekly POS report, 1–7 Nov 2026"]
+}
