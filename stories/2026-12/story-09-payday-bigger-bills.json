@@ -1,0 +1,22 @@
+{
+  "number": "09",
+  "kicker": "Payday week",
+  "headline": "Guests spend more per bill at payday",
+  "tiles": [
+    { "value": "32.7", "riyal": true, "label": "avg bill, 22–28 Nov", "color": "copper" },
+    { "value": "13", "prefix": "+", "suffix": "%", "label": "vs the week before", "color": "green" }
+  ],
+  "chart": {
+    "title": "Average restaurant bill · ﷼",
+    "money": true,
+    "bars": [
+      { "label": "Mid-Nov '25", "value": 28.56, "display": "28.6" },
+      { "label": "Payday '25", "value": 32.74, "display": "32.7" },
+      { "label": "Mid-Nov '26", "value": 28.90, "display": "28.9" },
+      { "label": "Payday '26", "value": 32.67, "display": "32.7" }
+    ],
+    "highlight": 3
+  },
+  "takeaway": ["Same jump two years in a row.", "Plan upsells and specials for payday week."],
+  "source": ["Source: Saudi Central Bank (SAMA), weekly POS,", "Nov 2026 & Nov 2025 (week before & payday)"]
+}

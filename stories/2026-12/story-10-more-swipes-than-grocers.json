@@ -1,0 +1,44 @@
+{
+  "number": "10",
+  "kicker": "Swipe count",
+  "headline": "More card payments than food stores",
+  "tiles": [
+    {
+      "value": "62.7",
+      "label": "restaurants & cafés",
+      "color": "copper",
+      "suffix": "m"
+    },
+    {
+      "value": "59.5",
+      "label": "food & beverage stores",
+      "color": "green",
+      "suffix": "m"
+    }
+  ],
+  "chart": {
+    "title": "Average bill, 22–28 Nov 2026 · ﷼",
+    "money": true,
+    "bars": [
+      {
+        "label": "Restaurants",
+        "value": 32.67,
+        "display": "32.7"
+      },
+      {
+        "label": "Food stores",
+        "value": 42.64,
+        "display": "42.6"
+      }
+    ],
+    "highlight": 0
+  },
+  "takeaway": [
+    "Eating out beats grocery runs on frequency.",
+    "Repeat visits are your biggest asset."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA),",
+    "weekly POS report, 22–28 Nov 2026"
+  ]
+}

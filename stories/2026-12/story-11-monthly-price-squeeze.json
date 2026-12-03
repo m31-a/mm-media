@@ -1,0 +1,51 @@
+{
+  "number": "11",
+  "kicker": "One month",
+  "headline": "Costs edged up, eating-out prices held",
+  "tiles": [
+    {
+      "value": "0.4",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "housing rent in a month",
+      "color": "copper"
+    },
+    {
+      "value": "0.0",
+      "suffix": "%",
+      "label": "restaurant & hotel prices",
+      "color": "green"
+    }
+  ],
+  "chart": {
+    "title": "Price change, Sep → Oct 2026 · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Rent",
+        "value": 0.4,
+        "display": "0.4"
+      },
+      {
+        "label": "Food & bev",
+        "value": 0.2,
+        "display": "0.2"
+      },
+      {
+        "label": "Rest. & hotels",
+        "value": 0.0,
+        "display": "0.0"
+      }
+    ],
+    "highlight": 2,
+    "suffix": "%"
+  },
+  "takeaway": [
+    "Flat prices + rising costs = thinner margin.",
+    "Review menu costing every month."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "October 2026 (monthly change)"
+  ]
+}
