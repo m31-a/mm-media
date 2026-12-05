@@ -1,7 +1,7 @@
-# Weekly task — Margins & Menus: 3 Saudi F&B fact stories → Buffer drafts
+# Weekly task — Margins & Menus: 3 Saudi F&B fact stories → Buffer queue
 
 You are preparing next week's Instagram stories for **Margins & Menus** (@margins.and.menus), an educational brand that explains restaurant finance (FP&A) in simple language, run by Mudasir Aslam (CMA (USA) · FMVA® · M.Com).
-Your output is **3 animated story videos (5 s each) saved as Buffer DRAFTS**. You never schedule or publish anything.
+Your output is **3 animated story videos (5 s each) added to the Buffer QUEUE** (the owner approved automatic queueing on 5 Dec 2026). Only ever use `addToQueue`; never publish immediately (shareNow), never jump the queue (shareNext) and never pick custom times (customScheduled).
 
 ## Hard rules
 - Educational only. Never word anything as if the author works with, advises or owns restaurants.
@@ -21,8 +21,8 @@ Your output is **3 animated story videos (5 s each) saved as Buffer DRAFTS**. Yo
    - `number` (2 digits), `kicker` (2–3 words), `headline` (one line, max ~38 characters), two `tiles` (big number + short label; `riyal: true` for amounts, optional `prefix`/`suffix`), `chart` (title, `money`, 2–6 `bars` with `label`, numeric `value`, text `display`, `highlight` index — bars must start from zero, so pick data where the comparison is honest), `takeaway` (2 lines, max ~46 characters each; use ﷼ before amounts), `source` (2 short lines naming the publisher and period).
 4. **Render**: `node tools/story/render.mjs <spec.json> stories/<YYYY-MM>/story-<NN>-<slug> 1` → writes `.mp4` (1080×1920, 5 s, with music) and `.png` (final frame). Open the PNG and check: no overlapping or clipped text, numbers match the spec, footer visible. Fix the spec (shorter text) and re-render if needed. Always render at scale 1 and one story at a time (wait for each render to finish before starting the next; never run renders in parallel or in a background loop).
 5. **Publish media**: commit only the `.json`, `.mp4` and `.png` files (never `node_modules`) and **push to `main`**. Public link format: `https://raw.githubusercontent.com/m31-a/mm-media/main/<path>`. Check each link returns HTTP 200.
-6. **Buffer drafts** (Buffer connector): organization "Margins & Menus" (`6b0ac98326a6621b02b7d09a`), Instagram channel `margins.and.menus` (`6b0acaee8541f09ecbd2968f`). For each story call `create_post` with `saveToDraft: true`, `schedulingType: "automatic"`, `metadata.instagram = { type: "story", shouldShareToFeed: false }`, and one video asset with the raw `.mp4` link. Never use shareNow, shareNext, addToQueue or customScheduled. If the video is refused, try the `.png` as an image asset instead and say so.
-7. **Log**: add the 3 facts to `facts-log.md` (number, "draft <date>", fact, key figures, source + URL), update "Next story number", commit and push.
-8. **Report**: finish with a short summary: the 3 facts (one line each with figures and source), file links, and the Buffer draft IDs. Flag anything you were unsure about.
+6. **Buffer queue** (Buffer connector): organization "Margins & Menus" (`6b0ac98326a6621b02b7d09a`), Instagram channel `margins.and.menus` (`6b0acaee8541f09ecbd2968f`). Before queueing, re-check the PNGs one last time (step 4): these posts go live without manual review. Then, in story-number order, call `create_post` for each story with `mode: "addToQueue"` (no `saveToDraft`), `schedulingType: "automatic"`, `metadata.instagram = { type: "story", shouldShareToFeed: false }`, and one video asset with the raw `.mp4` link. Never use shareNow, shareNext or customScheduled. If a story fails a check or you are unsure about a figure, save that one as a draft instead (`saveToDraft: true`) and flag it in the report. If the video is refused, try the `.png` as an image asset instead and say so.
+7. **Log**: add the 3 facts to `facts-log.md` (number, "queued <scheduled date>" or "draft <date>", fact, key figures, source + URL), update "Next story number", commit and push.
+8. **Report**: finish with a short summary: the 3 facts (one line each with figures and source), file links, and the Buffer post IDs with their scheduled times (or which ones were kept as drafts and why). Flag anything you were unsure about.
 
 If a step fails, finish the others, push what is done, and explain the failure in the report.
