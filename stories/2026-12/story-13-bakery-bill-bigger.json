@@ -1,0 +1,20 @@
+{
+  "number": "13",
+  "kicker": "Bill size",
+  "headline": "Bakery bills beat restaurant bills",
+  "tiles": [
+    { "value": "38.9", "riyal": true, "label": "avg bakery bill", "color": "copper" },
+    { "value": "34", "prefix": "+", "suffix": "%", "label": "vs restaurants & cafés", "color": "green" }
+  ],
+  "chart": {
+    "title": "Average bill, 30 Aug–28 Nov 2026 · ﷼",
+    "money": true,
+    "bars": [
+      { "label": "Restaurants", "value": 29.02, "display": "29.0" },
+      { "label": "Bakeries", "value": 38.89, "display": "38.9" }
+    ],
+    "highlight": 1
+  },
+  "takeaway": ["Higher in all 13 weeks, by 29% to 42%.", "Sharing boxes and trays can lift your bill."],
+  "source": ["Source: Saudi Central Bank (SAMA), weekly POS,", "13 weeks, 30 Aug–28 Nov 2026"]
+}

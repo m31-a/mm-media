@@ -1,0 +1,56 @@
+{
+  "number": "12",
+  "kicker": "New high",
+  "headline": "Top restaurant week in 13 weeks",
+  "tiles": [
+    {
+      "value": "2.05",
+      "riyal": true,
+      "suffix": "bn",
+      "label": "card spending, 22–28 Nov",
+      "color": "copper"
+    },
+    {
+      "value": "15.5",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "vs 13-week average",
+      "color": "green"
+    }
+  ],
+  "chart": {
+    "title": "Restaurants & cafés · weekly ﷼ billion",
+    "money": true,
+    "bars": [
+      {
+        "label": "13-wk avg",
+        "value": 1.773,
+        "display": "1.77"
+      },
+      {
+        "label": "27 Sep–3 Oct",
+        "value": 1.894,
+        "display": "1.89"
+      },
+      {
+        "label": "25–31 Oct",
+        "value": 1.9,
+        "display": "1.90"
+      },
+      {
+        "label": "22–28 Nov",
+        "value": 2.047,
+        "display": "2.05"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Each month-end peak beat the last one.",
+    "Staff and stock up for the last week."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "13 weeks, 30 Aug–28 Nov 2026"
+  ]
+}
