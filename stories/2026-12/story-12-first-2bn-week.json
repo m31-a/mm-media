@@ -14,23 +14,19 @@
       "value": "15.5",
       "prefix": "+",
       "suffix": "%",
-      "label": "vs 13-week average",
+      "label": "vs 13-week avg",
       "color": "green"
     }
   ],
   "chart": {
+    "type": "line",
     "title": "Restaurants & cafés · weekly ﷼ billion",
     "money": true,
     "bars": [
       {
-        "label": "13-wk avg",
-        "value": 1.773,
-        "display": "1.77"
-      },
-      {
-        "label": "27 Sep–3 Oct",
-        "value": 1.894,
-        "display": "1.89"
+        "label": "18–24 Oct",
+        "value": 1.57,
+        "display": "1.57"
       },
       {
         "label": "25–31 Oct",
@@ -38,19 +34,35 @@
         "display": "1.90"
       },
       {
+        "label": "1–7 Nov",
+        "value": 1.889,
+        "display": "1.89"
+      },
+      {
+        "label": "8–14 Nov",
+        "value": 1.841,
+        "display": "1.84"
+      },
+      {
+        "label": "15–21 Nov",
+        "value": 1.71,
+        "display": "1.71"
+      },
+      {
         "label": "22–28 Nov",
         "value": 2.047,
         "display": "2.05"
       }
     ],
-    "highlight": 3
+    "highlight": 5
   },
   "takeaway": [
-    "Each month-end peak beat the last one.",
+    "Month-end peaks: ﷼1.89bn, ﷼1.90bn, ﷼2.05bn.",
     "Staff and stock up for the last week."
   ],
   "source": [
     "Source: Saudi Central Bank (SAMA), weekly POS,",
     "13 weeks, 30 Aug–28 Nov 2026"
-  ]
+  ],
+  "tilesLayout": "hero"
 }

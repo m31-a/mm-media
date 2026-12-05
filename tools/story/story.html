@@ -48,10 +48,11 @@ Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); ke
 scene.add(new THREE.HemisphereLight(0xfff6ea, 0xc9a27c, .6));
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .16 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const barMat = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: .35, clearcoat: .8, clearcoatRoughness: .15 });
-const CH = SPEC.chart, BARS = CH.bars, N = BARS.length, HI = CH.highlight ?? N - 1;
+const CH = SPEC.chart, BARS = CH.bars, N = BARS.length, HI = CH.highlight ?? N - 1, CTYPE = CH.type || 'bars3d', IS3D = CTYPE === 'bars3d';
+const TLAYOUT = SPEC.tilesLayout || 'pair';
 const RAMP = [0xE2D0B6, 0xC9A47E, 0x7A3E1C, 0xB89270, 0xD8C3A5, 0xA8774E];
 const VMAX = Math.max(...BARS.map(b => b.value)), SCL = 1.18 / VMAX, GAP = Math.min(1.0, 3.9 / N), BW = .74 * GAP;
-const bars = BARS.map((b, i) => { const h = Math.max(.02, b.value * SCL); const m = new THREE.Mesh(new RoundedBoxGeometry(BW, h, BW, 6, Math.min(.1, BW * .14)), barMat(i === HI ? 0x0F5F33 : RAMP[i % RAMP.length]));
+const bars = (IS3D ? BARS : []).map((b, i) => { const h = Math.max(.02, b.value * SCL); const m = new THREE.Mesh(new RoundedBoxGeometry(BW, h, BW, 6, Math.min(.1, BW * .14)), barMat(i === HI ? 0x0F5F33 : RAMP[i % RAMP.length]));
   m.position.set((i - (N - 1) / 2) * GAP, h / 2, 0); m.castShadow = true; m.receiveShadow = true; scene.add(m); m.userData.h = h; return m; });
 const goldSide = new THREE.MeshPhysicalMaterial({ color: 0xE0A93A, metalness: 1, roughness: .25 });
 function coinTexture(){ const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
@@ -60,9 +61,11 @@ function coinTexture(){ const c = document.createElement('canvas'); c.width = c.
   x.save(); x.translate(256 - 95, 256 + 150); const h = 300, s = h / 1270; x.translate(0, -h); x.scale(s, s); x.translate(-40, 0); x.fillStyle = '#B07A1E'; x.fill(RIYAL); x.restore();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 const coins = [];
-function makeCoins(){ const face = new THREE.MeshPhysicalMaterial({ map: coinTexture(), metalness: .9, roughness: .28 }), hx = bars[HI].position.x, hh = bars[HI].userData.h, cr = Math.min(.34, BW * .46);
-  [[hx, hh + .05, 0, cr, .1, .5], [hx, hh + .15, 0, cr, .04, 1.4], [-2.3, .05, .1, .26, 0, .3], [2.15, .05, .85, .25, 0, 2.1]].forEach(([x, y, z, r, tilt, ry]) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .08, 64), [goldSide, face, face]); m.position.set(x, y, z); m.userData.p = [x, y, z, ry]; m.rotation.set(tilt, ry, tilt * .6); m.castShadow = true; scene.add(m); coins.push(m); }); }
+function makeCoins(){ const face = new THREE.MeshPhysicalMaterial({ map: coinTexture(), metalness: .9, roughness: .28 }), cr = Math.min(.34, BW * .46);
+  const list = IS3D ? [[-2.3, .05, .1, .26, 0, .3, 0], [2.15, .05, .85, .25, 0, 2.1, 1]] : [];
+  if (IS3D){ const hx = bars[HI].position.x, hh = bars[HI].userData.h; list.unshift([hx, hh + .05, 0, cr, .1, .5, -1], [hx, hh + .15, 0, cr, .04, 1.4, -2]); }
+  list.forEach(([x, y, z, r, tilt, ry, k]) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, .08, 64), [goldSide, face, face]); m.position.set(x, y, z); m.userData.p = [x, y, z, ry]; m.userData.k = k; m.rotation.set(tilt, ry, tilt * .6); m.castShadow = true; scene.add(m); coins.push(m); }); }
 const CAM = { a: -.20, r: 19.5, y: 4.4, look: 1.05 }, OFF = 30;
 // ---------- 2D ----------
 function background(){ const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F6EFE6'); g.addColorStop(1, '#E7D9C7'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -86,16 +89,115 @@ function clockIcon(cx, cy, r, col){ ctx.save(); ctx.strokeStyle = col; ctx.lineW
 function rtw(s, size, weight){ return s.split('﷼').reduce((a, seg, k) => a + (k ? .77 * size : 0) + tw(ctx, seg, size, weight), 0); }
 function rtext(s, x, y, size, weight, color, align = 'left'){ const w = rtw(s, size, weight); let cx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
   s.split('﷼').forEach((seg, k) => { if (k){ riyal(ctx, cx, y, size, color); cx += .77 * size; } cx += text(ctx, seg, cx, y, size, weight, color); }); return w; }
-function fit(s, size, weight, maxW){ while (rtw(s, size, weight) > maxW && size > 14) size -= 1; return size; }
+function fit(s, size, weight, maxW, ls = 0){ while (rtw(s, size, weight) + ls * s.length > maxW && size > 14) size -= 1; return size; }
 function A(a, dy, fn){ if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(0, dy * (1 - a)); fn(); ctx.restore(); }
 function pop(t, at, d = .45){ const x = lin(t, at, at + d); return x <= 0 ? 0 : back(x); }
 const COL = { copper: C.copper, green: C.green, dark: C.dark };
-const LAST = 1.3 + (N - 1) * .22, COIN0 = LAST + .5, COIN1 = COIN0 + .3, TAKE = COIN1 + .2;
+const LAST = 1.3 + (N - 1) * .22 + (IS3D ? 0 : .2), COIN0 = LAST + .5, COIN1 = COIN0 + .3, TAKE = COIN1 + .2;
+// ---------- variants: number tiles (SPEC.tilesLayout) ----------
+// count-up helper: returns [animated string, full string] for a tile or bar value
+function countUp(v, k, pre = '', suf = '', money = false){ const n = parseFloat(String(v).replace(/,/g, '')), dec = (String(v).split('.')[1] || '').length;
+  const shown = isNaN(n) ? String(v) : (n * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return [(money ? '﷼' : '') + pre + shown + suf, (money ? '﷼' : '') + pre + String(v) + suf]; }
+const tileStr = (tl, k) => countUp(tl.value, k, tl.prefix || '', tl.suffix || '', !!tl.riyal);
+const tileCol = (tl, i) => COL[tl.color] || (i ? C.green : C.copper);
+const glowOf = col => col === C.green ? 'rgba(30,122,70,.35)' : 'rgba(138,79,40,.3)';
+const tintOf = col => col === C.green ? 'rgba(30,122,70,.14)' : 'rgba(255,255,255,.42)';
+function bigNum(s, x, y, size, col, align){ ctx.save(); ctx.shadowColor = glowOf(col); ctx.shadowBlur = 24; rtext(s, x, y, size, 800, col, align); ctx.restore(); }
+const TILES = {
+  // two equal tiles side by side (original)
+  pair(t, L, CW, ty, th){ const tw2 = (CW - 88 - 24) / 2;
+    SPEC.tiles.slice(0, 2).forEach((tl, i) => { const x = L + 44 + i * (tw2 + 24), cx = x + tw2 / 2, col = tileCol(tl, i);
+      const [s, full] = tileStr(tl, eo(lin(t, .5 + i * .15, 1.9 + i * .15))), sz = fit(full, tl.riyal ? 100 : 128, 800, tw2 - 30);
+      A(pop(t, .45 + i * .15, .5), 30, () => { glass(x, ty, tw2, th, 34, i ? 'rgba(30,122,70,.14)' : 'rgba(255,255,255,.42)'); bigNum(s, cx, ty + 128, sz, col, 'center');
+        text(ctx, tl.label, cx, ty + 180, fit(tl.label, 32, 800, tw2 - 30), 800, C.dark, 'center'); }); }); },
+  // one wide hero number on the left, the second figure as a side badge
+  hero(t, L, CW, ty, th){ const x = L + 44, w = CW - 88, split = w * .6, [a, b] = SPEC.tiles, ca = tileCol(a, 0);
+    A(pop(t, .45, .5), 30, () => { glass(x, ty, w, th, 34, 'rgba(255,255,255,.42)');
+      const [s, full] = tileStr(a, eo(lin(t, .5, 1.9))); bigNum(s, x + 40, ty + 132, fit(full, a.riyal ? 124 : 140, 800, split - 60), ca, 'left');
+      text(ctx, a.label, x + 44, ty + 182, fit(a.label, 30, 800, split - 60), 800, C.dark);
+      ctx.strokeStyle = 'rgba(46,29,18,.12)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + split, ty + 34); ctx.lineTo(x + split, ty + th - 34); ctx.stroke(); });
+    if (b){ const cb = tileCol(b, 1), bx = x + split + 22, bw = w - split - 44, cx = bx + bw / 2;
+      A(pop(t, .7, .5), 20, () => { glass(bx, ty + 22, bw, th - 44, 28, tintOf(cb));
+        const [s, full] = tileStr(b, eo(lin(t, .75, 2.0))); bigNum(s, cx, ty + 112, fit(full, 72, 800, bw - 30), cb, 'center');
+        text(ctx, b.label, cx, ty + 156, fit(b.label, 24, 800, bw - 24), 800, C.dark, 'center'); }); } },
+  // two tiles facing off around a round "VS" badge; label on top, number below
+  versus(t, L, CW, ty, th){ const gap = 76, tw2 = (CW - 88 - gap) / 2;
+    SPEC.tiles.slice(0, 2).forEach((tl, i) => { const x = L + 44 + i * (tw2 + gap), cx = x + tw2 / 2, col = tileCol(tl, i);
+      const [s, full] = tileStr(tl, eo(lin(t, .5 + i * .2, 1.9 + i * .2))), sz = fit(full, tl.riyal ? 96 : 116, 800, tw2 - 36);
+      A(eo(lin(t, .4 + i * .2, .9 + i * .2)), 0, () => { ctx.save(); ctx.translate((i ? 1 : -1) * 60 * (1 - eo(lin(t, .4 + i * .2, .9 + i * .2))), 0);
+        glass(x, ty, tw2, th, 34, tintOf(col));
+        text(ctx, tl.label.toUpperCase(), cx, ty + 54, fit(tl.label.toUpperCase(), 22, 800, tw2 - 36, 2.5), 800, C.muted, 'center', 2.5);
+        ctx.fillStyle = col; ctx.globalAlpha *= .5; rr(ctx, cx - 28, ty + 70, 56, 5, 3); ctx.fill(); ctx.globalAlpha /= .5;
+        bigNum(s, cx, ty + 168, sz, col, 'center'); ctx.restore(); }); });
+    const vx = L + 44 + tw2 + gap / 2, vy = ty + th / 2, p = pop(t, 1.0, .5);
+    if (p > 0){ ctx.save(); ctx.translate(vx, vy); ctx.scale(p, p); ctx.shadowColor = 'rgba(46,29,18,.3)'; ctx.shadowBlur = 20;
+      ctx.beginPath(); ctx.arc(0, 0, 44, 0, 7); ctx.fillStyle = 'rgba(46,29,18,.86)'; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 3; ctx.stroke(); text(ctx, 'VS', 0, 11, 30, 800, C.accent, 'center', 1); ctx.restore(); } },
+  // first figure as a progress ring (tiles[0].ring = 0–100), second as a normal tile
+  ring(t, L, CW, ty, th){ const tw2 = (CW - 88 - 24) / 2, [a, b] = SPEC.tiles, ca = tileCol(a, 0), x = L + 44;
+    A(pop(t, .45, .5), 30, () => { glass(x, ty, tw2, th, 34, 'rgba(255,255,255,.42)');
+      const r = 66, cx = x + 34 + r, cy = ty + th / 2, k = eo(lin(t, .6, 2.0));
+      ctx.lineWidth = 20; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.strokeStyle = 'rgba(138,79,40,.14)'; ctx.stroke();
+      ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * clamp((a.ring ?? 0) / 100) * k); ctx.strokeStyle = ca; ctx.stroke(); ctx.lineCap = 'butt';
+      const tx = cx + r + 30, mw = x + tw2 - 24 - tx, [s, full] = tileStr(a, k); bigNum(s, tx, ty + 120, fit(full, 72, 800, mw), ca, 'left');
+      text(ctx, a.label, tx, ty + 164, fit(a.label, 26, 800, mw), 800, C.dark); });
+    if (b){ const bx = x + tw2 + 24, cb = tileCol(b, 1), [s, full] = tileStr(b, eo(lin(t, .65, 2.05)));
+      A(pop(t, .6, .5), 30, () => { glass(bx, ty, tw2, th, 34, tintOf(cb)); bigNum(s, bx + tw2 / 2, ty + 128, fit(full, b.riyal ? 100 : 128, 800, tw2 - 30), cb, 'center');
+        text(ctx, b.label, bx + tw2 / 2, ty + 180, fit(b.label, 32, 800, tw2 - 30), 800, C.dark, 'center'); }); } },
+};
+function drawTiles(t, L, CW, ty, th){ (TILES[TLAYOUT] || TILES.pair)(t, L, CW, ty, th); }
+
+// ---------- variants: 2D charts (SPEC.chart.type) — drawn inside the same glass chart card ----------
+const RAMPC = ['#E2D0B6', '#C9A47E', '#7A3E1C', '#B89270', '#D8C3A5', '#A8774E'], HIC = '#1E7A46';
+const barStr = (b, k) => countUp(b.display, k, '', CH.suffix || '', !!CH.money);
+function pill(s, x, y, size, hi, alpha = 1){ const w = rtw(s, size, 800) + 28, h = size + 18; glass(x - w / 2, y - h / 2, w, h, h / 2, hi ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.5)');
+  rtext(s, x, y + size * .36, size, 800, hi ? C.green : C.dark, 'center'); }
+const CHART2D = {
+  // horizontal glass bars from a zero baseline; good for categories with longer names
+  hbars(t, L, R){ const top = 884, bot = 1204, rh = Math.min(96, (bot - top) / N), y1 = top + (bot - top - rh * N) / 2;
+    const lx = L + 40, labW = Math.min(250, Math.max(...BARS.map(b => tw(ctx, b.label, 26, 800))) + 8), bx = lx + labW + 18, vw = 150, bwMax = R - 40 - bx - vw;
+    BARS.forEach((b, i) => { const st = 1.3 + i * .22, hi = i === HI, k = eo(lin(t, st, st + .9)), cy = y1 + i * rh + rh / 2, bh = Math.min(50, rh * .56);
+      A(eo(lin(t, st - .1, st + .3)), 0, () => {
+        text(ctx, b.label, lx, cy + 9, fit(b.label, 26, 800, labW), 800, hi ? C.green : C.dark);
+        rr(ctx, bx, cy - bh / 2, bwMax, bh, bh / 2); ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2; ctx.stroke();
+        const w = Math.max(bh, bwMax * b.value / VMAX * k), g = ctx.createLinearGradient(bx, 0, bx + w, 0), c = hi ? HIC : RAMPC[i % RAMPC.length];
+        g.addColorStop(0, c + 'AA'); g.addColorStop(1, c); ctx.save(); if (hi){ ctx.shadowColor = 'rgba(30,122,70,.45)'; ctx.shadowBlur = 22; }
+        rr(ctx, bx, cy - bh / 2, w, bh, bh / 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+        rr(ctx, bx + 6, cy - bh / 2 + 5, Math.max(0, w - 12), bh * .32, bh * .16); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+        const [s, full] = barStr(b, k); rtext(s, R - 44, cy + 12, fit(full, 34, 800, vw - 16), 800, hi ? C.green : C.dark, 'right'); }); }); },
+  // zero-based area line for a time series; highlighted point gets a green marker
+  line(t, L, R){ const x0 = L + 96, x1 = R - 96, yb = 1150, yt = 940, pts = BARS.map((b, i) => [N > 1 ? x0 + (x1 - x0) * i / (N - 1) : (x0 + x1) / 2, yb - (yb - yt) * b.value / VMAX]);
+    const p = eio(lin(t, 1.3, 1.3 + .22 * N + .5)), xc = x0 - 30 + (x1 - x0 + 60) * p;
+    A(eo(lin(t, 1.2, 1.5)), 0, () => { ctx.strokeStyle = 'rgba(46,29,18,.18)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L + 50, yb); ctx.lineTo(R - 50, yb); ctx.stroke(); });
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, xc, H); ctx.clip();
+    const path = () => { ctx.beginPath(); pts.forEach(([x, y], i) => { if (!i) ctx.moveTo(x, y); else { const [px, py] = pts[i - 1], mx = (px + x) / 2; ctx.bezierCurveTo(mx, py, mx, y, x, y); } }); };
+    path(); ctx.lineTo(pts[N - 1][0], yb); ctx.lineTo(pts[0][0], yb); ctx.closePath(); const g = ctx.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, 'rgba(138,79,40,.32)'); g.addColorStop(1, 'rgba(138,79,40,0)'); ctx.fillStyle = g; ctx.fill();
+    path(); ctx.strokeStyle = C.copper; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(138,79,40,.35)'; ctx.shadowBlur = 14; ctx.stroke(); ctx.restore();
+    BARS.forEach((b, i) => { const [x, y] = pts[i], hi = i === HI, at = 1.3 + .22 * N * (x - x0 + 30) / (x1 - x0 + 60), a = eo(lin(t, at, at + .35));
+      A(a, 0, () => { if (hi){ const pr = (t < 99 ? (t * 1.2) % 1 : .5); ctx.beginPath(); ctx.arc(x, y, 18 + 22 * pr, 0, 7); ctx.fillStyle = `rgba(30,122,70,${.28 * (1 - pr)})`; ctx.fill(); }
+        ctx.beginPath(); ctx.arc(x, y, hi ? 16 : 11, 0, 7); ctx.fillStyle = hi ? HIC : '#FFF8EF'; ctx.fill(); ctx.lineWidth = hi ? 5 : 5; ctx.strokeStyle = hi ? '#fff' : C.copper; ctx.stroke();
+        const [s, full] = barStr(b, eo(lin(t, at, at + .6))); pill(s, x, y - 52, fit(full, hi ? 32 : 26, 800, (x1 - x0) / Math.max(1, N - 1) - 30), hi);
+        text(ctx, b.label, x, yb + 40, fit(b.label, 22, 800, (x1 - x0) / Math.max(1, N - 1) + 20), 800, hi ? C.green : C.muted, 'center'); }); }); },
+  // parts of a whole: values are shares that add up to the total
+  donut(t, L, R){ const cx = L + 230, cy = 1046, r = 128, lw = 58, tot = BARS.reduce((a, b) => a + b.value, 0), p = eio(lin(t, 1.3, 2.7)), a0 = -Math.PI / 2;
+    A(eo(lin(t, 1.2, 1.5)), 0, () => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.stroke(); });
+    let acc = 0; BARS.forEach((b, i) => { const s0 = acc / tot, s1 = (acc += b.value) / tot, e = Math.min(s1, p); if (e <= s0) return; const hi = i === HI;
+      ctx.save(); if (hi){ ctx.shadowColor = 'rgba(30,122,70,.4)'; ctx.shadowBlur = 20; } ctx.beginPath(); ctx.arc(cx, cy, hi ? r + 6 : r, a0 + 2 * Math.PI * s0 + .015, a0 + 2 * Math.PI * e - .015);
+      ctx.lineWidth = hi ? lw + 12 : lw; ctx.strokeStyle = hi ? HIC : RAMPC[i % RAMPC.length]; ctx.stroke(); ctx.restore(); });
+    const hb = BARS[HI]; A(eo(lin(t, 1.6, 2.1)), 0, () => { const [s, full] = barStr(hb, eo(lin(t, 1.6, 2.7))); rtext(s, cx, cy + 14, fit(full, 52, 800, r * 1.5), 800, C.green, 'center');
+      text(ctx, hb.label, cx, cy + 50, fit(hb.label, 20, 800, r * 1.4), 800, C.muted, 'center'); });
+    const lx = L + 440, rowH = Math.min(70, 300 / N), ly = cy - rowH * (N - 1) / 2;
+    BARS.forEach((b, i) => { const st = 1.4 + i * .2, y = ly + i * rowH, hi = i === HI; A(eo(lin(t, st, st + .4)), 16, () => {
+      ctx.beginPath(); ctx.arc(lx + 12, y - 2, 12, 0, 7); ctx.fillStyle = hi ? HIC : RAMPC[i % RAMPC.length]; ctx.fill();
+      text(ctx, b.label, lx + 38, y + 8, fit(b.label, 26, 800, R - 40 - lx - 38 - 130), 800, hi ? C.green : C.dark);
+      rtext((CH.money ? '﷼' : '') + b.display + (CH.suffix || ''), R - 50, y + 10, 30, 800, hi ? C.green : C.dark, 'right'); }); }); },
+};
 function draw(f){
   const t = f === undefined ? 99 : f / FPS;
   const grow = bars.map((m, i) => { const st = 1.3 + i * .22, g = Math.max(.0001, back(lin(t, st, st + .8))); m.scale.y = g; m.position.y = m.userData.h * g / 2; m.visible = t > st; return g; });
-  coins.forEach((m, i) => { const [x, y, z, ry] = m.userData.p;
-    if (i < 2){ const st = COIN0 + i * .12, k = eo(lin(t, st, COIN1 + i * .12)); const tl = COIN1 + i * .12, land = t > tl ? .12 * Math.exp(-7 * (t - tl)) * Math.abs(Math.sin((t - tl) * 11)) : 0;
+  coins.forEach((m) => { const [x, y, z, ry] = m.userData.p, k0 = m.userData.k, i = k0 < 0 ? -k0 - 1 : k0 + 2;
+    if (k0 < 0){ const st = COIN0 + i * .12, k = eo(lin(t, st, COIN1 + i * .12)); const tl = COIN1 + i * .12, land = t > tl ? .12 * Math.exp(-7 * (t - tl)) * Math.abs(Math.sin((t - tl) * 11)) : 0;
       m.position.y = y + (1 - k) * 4 + land; m.visible = t > st; m.rotation.y = ry + (1 - k) * 4; }
     else { const p = pop(t, 1.0 + (i - 2) * .2, .5); m.scale.setScalar(Math.max(.001, p)); m.visible = p > 0; m.rotation.y = ry + (t < 99 ? .25 * Math.sin(t * 1.5 + i) : 0); } });
   const camA = CAM.a + (t < 99 ? .06 * (1 - eio(lin(t, 0, 5))) : 0);
@@ -116,16 +218,11 @@ function draw(f){
     ctx.save(); ctx.translate(L + 64, y0 + 66); ctx.rotate(t < 99 ? (1 - eo(lin(t, .3, 1.2))) * -6.28 : 0); clockIcon(0, 0, 20, C.copper); ctx.restore();
     text(ctx, SPEC.kicker.toUpperCase(), L + 100, y0 + 76, 28, 800, C.copper, 'left', 5);
     const hs = fit(SPEC.headline, 44, 800, CW - 88); rtext(SPEC.headline, L + 44, y0 + 140, hs, 800, C.dark); });
-  SPEC.tiles.slice(0, 2).forEach((tl, i) => { const x = L + 44 + i * (tw2 + 24), cx = x + tw2 / 2, col = COL[tl.color] || (i ? C.green : C.copper);
-    const k = eo(lin(t, .5 + i * .15, 1.9 + i * .15)), num = parseFloat(String(tl.value).replace(/,/g, '')), dec = (String(tl.value).split('.')[1] || '').length;
-    const shown = isNaN(num) ? String(tl.value) : (num * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    const s = (tl.riyal ? '﷼' : '') + (tl.prefix || '') + shown + (tl.suffix || ''), full = (tl.riyal ? '﷼' : '') + (tl.prefix || '') + String(tl.value) + (tl.suffix || ''), sz = fit(full, tl.riyal ? 100 : 128, 800, tw2 - 30);
-    A(pop(t, .45 + i * .15, .5), 30, () => { glass(x, ty, tw2, th, 34, i ? 'rgba(30,122,70,.14)' : 'rgba(255,255,255,.42)');
-      ctx.save(); ctx.shadowColor = i ? 'rgba(30,122,70,.35)' : 'rgba(138,79,40,.3)'; ctx.shadowBlur = 24; rtext(s, cx, ty + 128, sz, 800, col, 'center'); ctx.restore();
-      const ls = fit(tl.label, 32, 800, tw2 - 30); text(ctx, tl.label, cx, ty + 180, ls, 800, C.dark, 'center'); }); });
+  drawTiles(t, L, CW, ty, th);
   // chart
   A(eo(lin(t, 1.1, 1.5)), 0, () => { rtext(CH.title.toUpperCase(), L + 40, 852, 22, 800, C.muted); });
-  BARS.forEach((b, i) => { const x3 = (i - (N - 1) / 2) * GAP, st = 1.3 + i * .22, hi = i === HI;
+  if (!IS3D) CHART2D[CTYPE](t, L, R);
+  if (IS3D) BARS.forEach((b, i) => { const x3 = (i - (N - 1) / 2) * GAP, st = 1.3 + i * .22, hi = i === HI;
     const [bx, by] = proj(x3, 0, BW / 2); const ls = fit(b.label, 22, 800, GAP * 170); A(eo(lin(t, st, st + .4)), 14, () => text(ctx, b.label, bx, by + 40, ls, 800, hi ? C.green : C.muted, 'center'));
     const coinUp = hi ? .3 * eo(lin(t, COIN0, COIN1 + .2)) : 0, [tx, tyy] = proj(x3, bars[i].userData.h * Math.min(1, grow[i]) + coinUp, BW / 2);
     const num = parseFloat(String(b.display).replace(/,/g, '')), dec = (String(b.display).split('.')[1] || '').length, k = eo(lin(t, st, st + .8));
