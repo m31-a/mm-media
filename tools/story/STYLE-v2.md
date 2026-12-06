@@ -7,7 +7,7 @@ Same look as the reels from #8 onwards and the new covers: beige → light brown
   - `tiles[i].icon` — icon path from `icons/INDEX.md` without `.png`, e.g. `"restaurant/card-terminal"`, `"finance/chart-up"`, `"food/latte"`. Pick one that fits the number. Default: card terminal (tile 1) and chart-up (tile 2).
   - `takeaway_icon` — default `"extras/light-bulb"`.
 - `tiles[i].color`: `"copper"`/`"orange"` → orange-outline tile, `"green"`/`"navy"` → navy hero tile, `"blue"` → blue-outline tile. Make the most important number the navy tile.
-- Chart: the `highlight` bar is navy, the others light orange. Bars always start from zero.
+- Chart: narrow 3D bars (front, top and side faces); the `highlight` bar is navy, the others light orange. Bars always start from zero.
 - Headline: one line ideally (max ~38 characters); a second line is fine but avoid a single orphan word.
 - Content rules: no piggy bank, no wine glasses, no green or blue backgrounds, numbers as numerals, ﷼ before amounts (drawn as the SVG sign automatically).
 - Do not change story.html's design; only write specs.
