@@ -3,56 +3,19 @@
   "kicker": "New high",
   "headline": "Top restaurant week in 13 weeks",
   "tiles": [
-    {
-      "value": "2.05",
-      "riyal": true,
-      "suffix": "bn",
-      "label": "card spending, 22–28 Nov",
-      "color": "copper"
-    },
-    {
-      "value": "15.5",
-      "prefix": "+",
-      "suffix": "%",
-      "label": "vs 13-week avg",
-      "color": "green"
-    }
+    { "value": "2.05", "riyal": true, "label": "billion, 22–28 Nov", "color": "navy", "icon": "restaurant/cash-stack" },
+    { "value": "15.5", "prefix": "+", "suffix": "%", "label": "vs 13-week avg", "color": "copper", "icon": "finance/chart-up" }
   ],
   "chart": {
-    "type": "line",
     "title": "Restaurants & cafés · weekly ﷼ billion",
     "money": true,
     "bars": [
-      {
-        "label": "18–24 Oct",
-        "value": 1.57,
-        "display": "1.57"
-      },
-      {
-        "label": "25–31 Oct",
-        "value": 1.9,
-        "display": "1.90"
-      },
-      {
-        "label": "1–7 Nov",
-        "value": 1.889,
-        "display": "1.89"
-      },
-      {
-        "label": "8–14 Nov",
-        "value": 1.841,
-        "display": "1.84"
-      },
-      {
-        "label": "15–21 Nov",
-        "value": 1.71,
-        "display": "1.71"
-      },
-      {
-        "label": "22–28 Nov",
-        "value": 2.047,
-        "display": "2.05"
-      }
+      { "label": "18–24 Oct", "value": 1.57, "display": "1.57" },
+      { "label": "25–31 Oct", "value": 1.9, "display": "1.90" },
+      { "label": "1–7 Nov", "value": 1.889, "display": "1.89" },
+      { "label": "8–14 Nov", "value": 1.841, "display": "1.84" },
+      { "label": "15–21 Nov", "value": 1.71, "display": "1.71" },
+      { "label": "22–28 Nov", "value": 2.047, "display": "2.05" }
     ],
     "highlight": 5
   },
@@ -64,5 +27,5 @@
     "Source: Saudi Central Bank (SAMA), weekly POS,",
     "13 weeks, 30 Aug–28 Nov 2026"
   ],
-  "tilesLayout": "hero"
+  "takeaway_icon": "extras/light-bulb"
 }
