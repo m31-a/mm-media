@@ -3,21 +3,27 @@
   "kicker": "Year on year",
   "headline": "Insurance rose 3.6x faster than menus",
   "tiles": [
-    { "value": "6.5", "prefix": "+", "suffix": "%", "label": "insurance prices", "color": "copper" },
-    { "value": "1.8", "prefix": "+", "suffix": "%", "label": "restaurant & hotel prices", "color": "green" }
+    { "value": "6.5", "prefix": "+", "suffix": "%", "label": "insurance prices", "color": "navy", "icon": "finance/chart-up" },
+    { "value": "1.8", "prefix": "+", "suffix": "%", "label": "restaurant & hotel prices", "color": "copper", "icon": "restaurant/menu" }
   ],
   "chart": {
     "title": "Price change, Oct 2025 → Oct 2026 · %",
     "money": false,
     "bars": [
-      { "label": "Food & bev", "value": 1.1, "display": "1.1" },
-      { "label": "All prices", "value": 1.7, "display": "1.7" },
-      { "label": "Rest. & hotels", "value": 1.8, "display": "1.8" },
-      { "label": "Insurance", "value": 6.5, "display": "6.5" }
+      { "label": "Food & bev", "value": 1.1, "display": "+1.1%" },
+      { "label": "All prices", "value": 1.7, "display": "+1.7%" },
+      { "label": "Rest. & hotels", "value": 1.8, "display": "+1.8%" },
+      { "label": "Insurance", "value": 6.5, "display": "+6.5%" }
     ],
-    "highlight": 3,
-    "suffix": "%"
+    "highlight": 3
   },
-  "takeaway": ["Fixed costs can climb faster than prices.", "Check insurance renewals before they roll."],
-  "source": ["Source: GASTAT, Consumer Price Index,", "October 2026 (annual change)"]
+  "takeaway": [
+    "Fixed costs can climb faster than prices.",
+    "Check insurance renewals before they roll."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "October 2026 (annual change)"
+  ],
+  "takeaway_icon": "extras/light-bulb"
 }

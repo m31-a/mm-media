@@ -3,39 +3,16 @@
   "kicker": "Bill size",
   "headline": "Bakery bills beat restaurant bills",
   "tiles": [
-    {
-      "value": "38.9",
-      "riyal": true,
-      "label": "Bakeries",
-      "color": "green"
-    },
-    {
-      "value": "29.0",
-      "riyal": true,
-      "label": "Restaurants & cafés",
-      "color": "copper"
-    }
+    { "value": "29.0", "riyal": true, "label": "Restaurants & cafés", "color": "copper", "icon": "restaurant/receipt" },
+    { "value": "38.9", "riyal": true, "label": "Bakeries", "color": "navy", "icon": "food/cake" }
   ],
   "chart": {
-    "type": "hbars",
     "title": "Average bill, 30 Aug–28 Nov 2026 · ﷼",
     "money": true,
     "bars": [
-      {
-        "label": "Restaurants",
-        "value": 29.02,
-        "display": "29.0"
-      },
-      {
-        "label": "Bakeries",
-        "value": 38.89,
-        "display": "38.9"
-      },
-      {
-        "label": "Food stores",
-        "value": 40.07,
-        "display": "40.1"
-      }
+      { "label": "Restaurants", "value": 29.02, "display": "29.0" },
+      { "label": "Bakeries", "value": 38.89, "display": "38.9" },
+      { "label": "Food stores", "value": 40.07, "display": "40.1" }
     ],
     "highlight": 1
   },
@@ -47,5 +24,5 @@
     "Source: Saudi Central Bank (SAMA), weekly POS,",
     "13 weeks, 30 Aug–28 Nov 2026"
   ],
-  "tilesLayout": "versus"
+  "takeaway_icon": "extras/light-bulb"
 }

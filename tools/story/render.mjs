@@ -1,5 +1,5 @@
 // Style v2 story renderer. usage: node render.mjs <spec.json> <out-basename> [scale=1]
-// writes <out>.mp4 (5 s, 1080×1920 at scale 1 / 2160×3840 at scale 2, with music) and <out>.png (final frame)
+// writes <out>.mp4 (10 s, 1080×1920 at scale 1 / 2160×3840 at scale 2, with music) and <out>.png (final frame)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 const [specPath, outBase, scale = '1'] = process.argv.slice(2);
@@ -17,9 +17,9 @@ const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScale
 p.on('requestfailed', r => console.log('MISSING', r.url()));
 await p.goto(`http://localhost:${port}/story.html?spec=/__spec.json`); await p.evaluate(() => window.ready);
 const dir = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'mmframes-')); const t0 = Date.now();
-for (let f = 0; f < 150; f++) { await p.evaluate(t => window.render(t), f / 30); await p.screenshot({ path: path.join(dir, String(f).padStart(4, '0') + '.png') }); }
-await p.evaluate(() => window.render(5)); await p.screenshot({ path: outBase + '.png' });
+for (let f = 0; f < 300; f++) { await p.evaluate(t => window.render(t), f / 30); await p.screenshot({ path: path.join(dir, String(f).padStart(4, '0') + '.png') }); }
+await p.evaluate(() => window.render(10)); await p.screenshot({ path: outBase + '.png' });
 await b.close(); srv.close();
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%04d.png'), '-i', path.join(ROOT, 'story-audio.m4a'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outBase + '.mp4']);
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', path.join(dir, '%04d.png'), '-i', path.join(ROOT, 'story-audio-10s.m4a'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'stillimage', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', outBase + '.mp4']);
 fs.rmSync(dir, { recursive: true });
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(0)} s → ${outBase}.mp4 + ${outBase}.png`);
