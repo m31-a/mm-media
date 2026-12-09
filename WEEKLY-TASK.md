@@ -1,9 +1,9 @@
-# Weekly task — Margins & Menus: 3 Saudi F&B fact stories → Buffer queue
+# Weekly task — Margins & Menus: 3 Saudi F&B fact stories → Buffer drafts
 
-> **HARD RULE:** Use only `tools/story/story.html` (style v2). Never use or recreate any other layout. Before creating Buffer drafts, compare each PNG with `tools/story/reference-story.png`; if it doesn't match, stop and report.
+> **HARD RULE:** Use only `tools/story/story.html` (style v2). Never use or recreate any other layout. Before adding anything to Buffer, compare each PNG with `tools/story/reference-story.png`; if it doesn't match, stop and report.
 
 You are preparing next week's Instagram stories for **Margins & Menus** (@margins.and.menus), an educational brand that explains restaurant finance (FP&A) in simple language, run by Mudasir Aslam (CMA (USA) · FMVA® · M.Com).
-Your output is **3 animated story videos (10 s each) added to the Buffer QUEUE** (the owner approved automatic queueing on 5 Dec 2026). Only ever use `addToQueue`; never publish immediately (shareNow), never jump the queue (shareNext) and never pick custom times (customScheduled).
+Your output is **3 animated story videos (10 s each) saved as Buffer DRAFTS** (`saveToDraft: true`). The owner reviews and approves every story. Never use `addToQueue`, `shareNow`, `shareNext` or `customScheduled`, and never schedule, queue or publish anything.
 
 ## Hard rules
 - Educational only. Never word anything as if the author works with, advises or owns restaurants.
@@ -11,6 +11,7 @@ Your output is **3 animated story videos (10 s each) added to the Buffer QUEUE**
 - Re-check every calculation with a short Python script before using it. Round sensibly and say what the figure covers (week, period).
 - Numbers as numerals (﷼3,123, 106, 21%). Simple, natural English. Short lines.
 - Don't repeat a fact or angle already in `facts-log.md`. Continue the numbering from "Next story number".
+- Always render fresh from the current template in this run. Never re-use, re-queue or re-upload media from an earlier run or an older template.
 - Style v2 only: the template in `tools/story/` (see `tools/story/STYLE-v2.md` and `reference-story.png`). Don't change the template's design.
 
 ## Steps
@@ -22,8 +23,8 @@ Your output is **3 animated story videos (10 s each) added to the Buffer QUEUE**
    - For each tile, set `icon` to a fitting icon from `tools/story/icons/INDEX.md` (e.g. `restaurant/card-terminal`, `finance/chart-up`, `food/latte`). Make the most important number the navy tile (`color: "navy"`). Optional `takeaway_icon`, default `extras/light-bulb`. Never a piggy bank or wine glasses.
 4. **Render**: `node tools/story/render.mjs <spec.json> stories/<YYYY-MM>/story-<NN>-<slug> 1` → writes `.mp4` (1080×1920, 10 s, with music) and `.png` (final frame). Open the PNG and check: no overlapping or clipped text, numbers match the spec, footer visible. Fix the spec (shorter text) and re-render if needed. Always render at scale 1 and one story at a time (wait for each render to finish before starting the next; never run renders in parallel or in a background loop). The style v2 renderer no longer needs three.js or the GPU flags.
 5. **Publish media**: commit only the `.json`, `.mp4` and `.png` files (never `node_modules`) and **push to `main`**. Public link format: `https://raw.githubusercontent.com/m31-a/mm-media/main/<path>`. Check each link returns HTTP 200.
-6. **Buffer queue** (Buffer connector): organization "Margins & Menus" (`6b0ac98326a6621b02b7d09a`), Instagram channel `margins.and.menus` (`6b0acaee8541f09ecbd2968f`). Before queueing, re-check the PNGs one last time (step 4): these posts go live without manual review. Then, in story-number order, call `create_post` for each story with `mode: "addToQueue"` (no `saveToDraft`), `schedulingType: "automatic"`, `metadata.instagram = { type: "story", shouldShareToFeed: false }`, and one video asset with the raw `.mp4` link. Never use shareNow, shareNext or customScheduled. If a story fails a check or you are unsure about a figure, save that one as a draft instead (`saveToDraft: true`) and flag it in the report. If the video is refused, try the `.png` as an image asset instead and say so.
-7. **Log**: add the 3 facts to `facts-log.md` (number, "queued <scheduled date>" or "draft <date>", fact, key figures, source + URL), update "Next story number", commit and push.
-8. **Report**: finish with a short summary: the 3 facts (one line each with figures and source), file links, and the Buffer post IDs with their scheduled times (or which ones were kept as drafts and why). Flag anything you were unsure about.
+6. **Buffer drafts** (Buffer connector): organization "Margins & Menus" (`6b0ac98326a6621b02b7d09a`), Instagram channel `margins.and.menus` (`6b0acaee8541f09ecbd2968f`). First compare each PNG with `tools/story/reference-story.png` (hard rule at the top). Then, in story-number order, call `create_post` for each story with `saveToDraft: true`, `schedulingType: "automatic"`, `metadata.instagram = { type: "story", shouldShareToFeed: false }`, and one video asset with the raw `.mp4` link from this run. Drafts only: never `addToQueue`, `shareNow`, `shareNext` or `customScheduled`. If a story fails a check or you are unsure about a figure, still save it only as a draft and flag it in the report. If the video is refused, try the `.png` as an image asset instead and say so.
+7. **Log**: add the 3 facts to `facts-log.md` (number, "draft <date>", fact, key figures, source + URL), update "Next story number", commit and push.
+8. **Report**: finish with a short summary: the 3 facts (one line each with figures and source), file links, and the Buffer draft IDs. Flag anything you were unsure about.
 
 If a step fails, finish the others, push what is done, and explain the failure in the report.
