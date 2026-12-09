@@ -1,6 +1,6 @@
 # Saudi F&B facts — log (used by the weekly task to avoid repeats)
 
-Next story number: 15
+Next story number: 18
 
 | # | Date posted | Fact | Key figures | Source |
 |---|---|---|---|---|
@@ -18,5 +18,8 @@ Next story number: 15
 | 12 | sent 9 Dec 2026 (old pre-v2 design); style v2 remake saved as draft 9 Dec 2026 | Restaurants & cafés: 22–28 Nov 2026 was the highest card-spending week in the 13 weeks 30 Aug–28 Nov 2026 (first above ﷼2bn); each month-end week beat the last | ﷼2,047.4m vs 13-week avg ﷼1,772.6m (+15.5%); month-end weeks ﷼1,893.5m (27 Sep–3 Oct), ﷼1,899.9m (25–31 Oct), ﷼2,047.4m (22–28 Nov; +7.8% vs Oct) | SAMA weekly POS, 26 Sep–28 Nov 2026 reports (https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_28th_Nov_2026.pdf … https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_26_Sep_2026.pdf) |
 | 13 | draft 9 Dec 2026 (style v2 remake, awaiting approval) | Average bakery bill is bigger than the average restaurant & café bill, in every one of 13 weeks | 30 Aug–28 Nov 2026: bakeries & pastries ﷼38.9 vs restaurants & cafés ﷼29.0 (+34%); weekly gap 29%–42%; food & beverage stores ﷼40.1 | SAMA weekly POS, same 13-week reports as #12 |
 | 14 | draft 9 Dec 2026 (style v2 remake, awaiting approval) | Insurance prices rose 3.6x faster than restaurant & accommodation prices in a year | GASTAT CPI Oct 2025→Oct 2026: insurance group +6.5%, restaurants & accommodation +1.8%, overall CPI +1.7%, food & beverages +1.1% | GASTAT CPI, Oct 2026 (https://www.stats.gov.sa/documents/20117/2435267/CPI-Oct+2026-EN.pdf) |
+| 15 | draft 9 Dec 2026 | Restaurants & cafés: most card payments in the 14 weeks 30 Aug–5 Dec 2026, but a smaller average bill | 29 Nov–5 Dec 2026: 64.94m payments (previous high 64.35m, 27 Sep–3 Oct; +3.6% vs 22–28 Nov); value ﷼1,967.6m; avg bill ﷼30.30 vs ﷼32.67 the week before (−7.3%) | SAMA weekly POS, 5 Dec 2026 (https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_5th-Dec-2026.pdf) + reports back to 26 Sep 2026 |
+| 16 | draft 9 Dec 2026 | Week after payday: food & beverage store card spending rose while restaurants dipped | 29 Nov–5 Dec vs 22–28 Nov 2026: food & beverage stores ﷼2,813.3m vs ﷼2,536.3m (+10.9%); restaurants & cafés ﷼1,967.6m vs ﷼2,047.4m (−3.9%) | SAMA weekly POS, 5 Dec 2026 (https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_5th-Dec-2026.pdf) |
+| 17 | draft 9 Dec 2026 | Restaurants & cafés take 40% of card spending on food (restaurants + bakeries + food & beverage stores) | 14 weeks 30 Aug–5 Dec 2026: restaurants & cafés ﷼25.0bn (40.0%), bakeries ﷼3.6bn (5.7%), food & beverage stores ﷼34.0bn (54.3%); weekly share 36.7%–42.7%; card (POS) only | SAMA weekly POS, 26 Sep–5 Dec 2026 reports (https://www.sama.gov.sa/en-US/Statistics/Indices/POS_EN/Weekly_Points_of_Sale_Transactions_Report_5th-Dec-2026.pdf …) |
 
 Rules: never repeat a fact above with the same angle. A new week of the same data series is fine only with a genuinely new angle (e.g. year-on-year, a new record, a city or sector comparison).
