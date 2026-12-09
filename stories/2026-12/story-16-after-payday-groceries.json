@@ -1,0 +1,23 @@
+{
+  "number": "16",
+  "kicker": "After payday",
+  "headline": "Food stores rose, restaurants dipped",
+  "tiles": [
+    { "value": "3.9", "prefix": "−", "suffix": "%", "label": "restaurants & cafés", "color": "copper", "icon": "finance/chart-down" },
+    { "value": "10.9", "prefix": "+", "suffix": "%", "label": "food & beverage stores", "color": "navy", "icon": "extras/shopping-cart" }
+  ],
+  "chart": {
+    "title": "Card spending, week of 22 Nov vs 29 Nov · ﷼ billion",
+    "money": true,
+    "bars": [
+      { "label": "Rest. 22 Nov", "value": 2.047, "display": "2.05" },
+      { "label": "Rest. 29 Nov", "value": 1.968, "display": "1.97" },
+      { "label": "Stores 22 Nov", "value": 2.536, "display": "2.54" },
+      { "label": "Stores 29 Nov", "value": 2.813, "display": "2.81" }
+    ],
+    "highlight": 3
+  },
+  "takeaway": ["The week after payday, food stores won.", "Plan value offers for that week."],
+  "source": ["Source: Saudi Central Bank (SAMA), weekly POS,", "22–28 Nov vs 29 Nov–5 Dec 2026"],
+  "takeaway_icon": "extras/light-bulb"
+}

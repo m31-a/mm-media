@@ -1,0 +1,24 @@
+{
+  "number": "15",
+  "kicker": "Busiest week",
+  "headline": "Most restaurant swipes in 14 weeks",
+  "tiles": [
+    { "value": "64.9", "suffix": "m", "label": "card payments", "color": "navy", "icon": "restaurant/group-of-diners" },
+    { "value": "30.3", "riyal": true, "label": "avg bill, down 7%", "color": "copper", "icon": "restaurant/card-terminal" }
+  ],
+  "chart": {
+    "title": "Restaurants & cafés · card payments, millions",
+    "money": false,
+    "bars": [
+      { "label": "1–7 Nov", "value": 64.212, "display": "64.2" },
+      { "label": "8–14 Nov", "value": 63.554, "display": "63.6" },
+      { "label": "15–21 Nov", "value": 59.171, "display": "59.2" },
+      { "label": "22–28 Nov", "value": 62.670, "display": "62.7" },
+      { "label": "29 Nov–5 Dec", "value": 64.943, "display": "64.9" }
+    ],
+    "highlight": 4
+  },
+  "takeaway": ["More guests came, but each spent less.", "Keep staffing up after payday week."],
+  "source": ["Source: Saudi Central Bank (SAMA), weekly POS,", "14 weeks, 30 Aug–5 Dec 2026"],
+  "takeaway_icon": "extras/light-bulb"
+}

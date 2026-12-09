@@ -1,0 +1,52 @@
+{
+  "number": "17",
+  "kicker": "Food wallet",
+  "headline": "40% of food card spend is eating out",
+  "tiles": [
+    {
+      "value": "40",
+      "suffix": "%",
+      "label": "to restaurants & cafés",
+      "color": "navy",
+      "icon": "finance/pie-chart"
+    },
+    {
+      "value": "54",
+      "suffix": "%",
+      "label": "to food stores",
+      "color": "copper",
+      "icon": "extras/shopping-cart"
+    }
+  ],
+  "chart": {
+    "title": "Card spending on food, 30 Aug–5 Dec · ﷼ billion",
+    "money": true,
+    "bars": [
+      {
+        "label": "Restaurants",
+        "value": 25.011,
+        "display": "25.0"
+      },
+      {
+        "label": "Bakeries",
+        "value": 3.595,
+        "display": "3.6"
+      },
+      {
+        "label": "Food stores",
+        "value": 33.952,
+        "display": "34.0"
+      }
+    ],
+    "highlight": 0
+  },
+  "takeaway": [
+    "﷼4 of every ﷼10 of food spend is eaten out.",
+    "The grocery aisle is your competitor too."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "14 weeks, 30 Aug–5 Dec 2026 (card only)"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}
