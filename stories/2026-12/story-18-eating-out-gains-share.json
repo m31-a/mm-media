@@ -1,0 +1,28 @@
+{
+  "number": "18",
+  "kicker": "Year on year",
+  "headline": "Eating out grew faster than all cards",
+  "tiles": [
+    { "value": "12.3", "prefix": "+", "suffix": "%", "label": "restaurants & cafés", "color": "navy", "icon": "restaurant/table-for-four" },
+    { "value": "7.2", "prefix": "+", "suffix": "%", "label": "all card spending", "color": "copper", "icon": "finance/percent" }
+  ],
+  "chart": {
+    "title": "Card spending growth, 4 weeks to 5 Dec · %",
+    "money": false,
+    "bars": [
+      { "label": "Bakeries", "value": 1.9, "display": "+1.9%" },
+      { "label": "All cards", "value": 7.2, "display": "+7.2%" },
+      { "label": "Restaurants", "value": 12.3, "display": "+12.3%" }
+    ],
+    "highlight": 2
+  },
+  "takeaway": [
+    "Eating out took a bigger slice of spend.",
+    "Check if your sales grew faster than 7%."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "8 Nov–5 Dec 2026 vs 9 Nov–6 Dec 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

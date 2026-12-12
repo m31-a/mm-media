@@ -1,0 +1,28 @@
+{
+  "number": "20",
+  "kicker": "Month vs month",
+  "headline": "November beat October by 10%",
+  "tiles": [
+    { "value": "7.49", "riyal": true, "label": "billion, 1–28 Nov", "color": "navy", "icon": "finance/calendar" },
+    { "value": "5.7", "prefix": "+", "suffix": "%", "label": "bigger average bill", "color": "copper", "icon": "restaurant/receipt" }
+  ],
+  "chart": {
+    "title": "Restaurants & cafés, 4-week blocks · ﷼ billion",
+    "money": true,
+    "bars": [
+      { "label": "6 Sep–3 Oct", "value": 6.921, "display": "6.92" },
+      { "label": "4–31 Oct", "value": 6.823, "display": "6.82" },
+      { "label": "1–28 Nov", "value": 7.487, "display": "7.49" }
+    ],
+    "highlight": 2
+  },
+  "takeaway": [
+    "+3.8% more payments, +5.7% bigger bills.",
+    "Compare equal 4-week blocks, not months."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "6 Sep–28 Nov 2026 (4-week blocks)"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}
