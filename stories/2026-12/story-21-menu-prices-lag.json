@@ -1,0 +1,59 @@
+{
+  "number": "21",
+  "kicker": "Menu prices",
+  "headline": "Menu prices rose just 0.6% in a year",
+  "tiles": [
+    {
+      "value": "0.6",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "restaurants & cafés",
+      "color": "navy",
+      "icon": "restaurant/menu"
+    },
+    {
+      "value": "1.7",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "all consumer prices",
+      "color": "copper",
+      "icon": "finance/price-tag"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Sit-down",
+        "value": 0.31,
+        "display": "0.3%"
+      },
+      {
+        "label": "Quick-service",
+        "value": 0.83,
+        "display": "0.8%"
+      },
+      {
+        "label": "All prices",
+        "value": 1.74,
+        "display": "1.7%"
+      },
+      {
+        "label": "Hotels",
+        "value": 2.78,
+        "display": "2.8%"
+      }
+    ],
+    "highlight": 0
+  },
+  "takeaway": [
+    "Most other prices rose faster than menus.",
+    "Review menu prices at least once a year."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "Nov 2026 vs Nov 2025 (2023=100)"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

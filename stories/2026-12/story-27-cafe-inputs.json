@@ -1,0 +1,54 @@
+{
+  "number": "27",
+  "kicker": "Café costs",
+  "headline": "Milk +3.8%, coffee +2.6%, sugar −4.9%",
+  "tiles": [
+    {
+      "value": "3.8",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "fresh milk",
+      "color": "navy",
+      "icon": "food/latte"
+    },
+    {
+      "value": "4.9",
+      "prefix": "−",
+      "suffix": "%",
+      "label": "sugar",
+      "color": "copper",
+      "icon": "food/cake"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Quick-service",
+        "value": 0.83,
+        "display": "0.8%"
+      },
+      {
+        "label": "Coffee",
+        "value": 2.6,
+        "display": "2.6%"
+      },
+      {
+        "label": "Fresh milk",
+        "value": 3.84,
+        "display": "3.8%"
+      }
+    ],
+    "highlight": 2
+  },
+  "takeaway": [
+    "Milk drinks cost more; quick-service +0.8%.",
+    "Re-check the cost of every latte size."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

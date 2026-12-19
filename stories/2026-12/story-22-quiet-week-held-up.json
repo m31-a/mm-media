@@ -1,0 +1,59 @@
+{
+  "number": "22",
+  "kicker": "Quiet week",
+  "headline": "Card spend fell, eating out fell least",
+  "tiles": [
+    {
+      "value": "8.1",
+      "prefix": "−",
+      "suffix": "%",
+      "label": "restaurants & cafés",
+      "color": "navy",
+      "icon": "restaurant/table-for-two"
+    },
+    {
+      "value": "12.6",
+      "prefix": "−",
+      "suffix": "%",
+      "label": "all card spending",
+      "color": "copper",
+      "icon": "finance/chart-down"
+    }
+  ],
+  "chart": {
+    "title": "Drop vs week before · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Restaurants",
+        "value": 8.1,
+        "display": "8.1%"
+      },
+      {
+        "label": "All cards",
+        "value": 12.6,
+        "display": "12.6%"
+      },
+      {
+        "label": "Bakeries",
+        "value": 12.9,
+        "display": "12.9%"
+      },
+      {
+        "label": "Food stores",
+        "value": 17.5,
+        "display": "17.5%"
+      }
+    ],
+    "highlight": 0
+  },
+  "takeaway": [
+    "Eating out rose to 13% of all card spending.",
+    "Mid-month is quieter: plan stock and shifts."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "6–12 Dec vs 29 Nov–5 Dec 2026"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

@@ -1,0 +1,63 @@
+{
+  "number": "25",
+  "kicker": "Energy costs",
+  "headline": "Gas refill prices jumped 40% in July",
+  "tiles": [
+    {
+      "value": "44",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "gas, in a year",
+      "color": "navy",
+      "icon": "extras/cooking-pot"
+    },
+    {
+      "value": "0",
+      "suffix": "%",
+      "label": "electricity, in a year",
+      "color": "copper",
+      "icon": "finance/calculator"
+    }
+  ],
+  "chart": {
+    "title": "Gas price index (2023 = 100)",
+    "money": false,
+    "bars": [
+      {
+        "label": "Nov 2025",
+        "value": 119.3,
+        "display": "119"
+      },
+      {
+        "label": "Jan 2026",
+        "value": 122.69,
+        "display": "123"
+      },
+      {
+        "label": "Jun 2026",
+        "value": 123.16,
+        "display": "123"
+      },
+      {
+        "label": "Jul 2026",
+        "value": 172.19,
+        "display": "172"
+      },
+      {
+        "label": "Nov 2026",
+        "value": 172.19,
+        "display": "172"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Cylinder and network gas: +44% vs Nov 2025.",
+    "Kitchen on gas? Re-check your energy budget."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "gas (refills & network), Nov 2025–Nov 2026"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

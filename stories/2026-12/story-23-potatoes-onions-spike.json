@@ -1,0 +1,59 @@
+{
+  "number": "23",
+  "kicker": "Kitchen costs",
+  "headline": "Potatoes +15%, onions +14% in a year",
+  "tiles": [
+    {
+      "value": "15.3",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "potatoes",
+      "color": "navy",
+      "icon": "food/fries"
+    },
+    {
+      "value": "14.3",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "onions",
+      "color": "copper",
+      "icon": "food/salad"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "All food",
+        "value": 1.5,
+        "display": "1.5%"
+      },
+      {
+        "label": "Carrots",
+        "value": 12.8,
+        "display": "12.8%"
+      },
+      {
+        "label": "Onions",
+        "value": 14.3,
+        "display": "14.3%"
+      },
+      {
+        "label": "Potatoes",
+        "value": 15.29,
+        "display": "15.3%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Food +1.5%, but some staples 10x faster.",
+    "Re-cost dishes heavy on fries and onions."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index (retail),",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

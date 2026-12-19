@@ -1,0 +1,62 @@
+{
+  "number": "24",
+  "kicker": "Where cards swipe",
+  "headline": "Riyadh + Jeddah: almost half of spend",
+  "tiles": [
+    {
+      "value": "36",
+      "suffix": "%",
+      "label": "Riyadh's share",
+      "color": "navy",
+      "icon": "finance/pie-chart"
+    },
+    {
+      "value": "5.01",
+      "riyal": true,
+      "label": "billion in Riyadh",
+      "color": "copper",
+      "icon": "restaurant/cash-stack"
+    }
+  ],
+  "chart": {
+    "title": "Card spending, 6–12 Dec 2026 · ﷼ billion",
+    "money": true,
+    "bars": [
+      {
+        "label": "Riyadh",
+        "value": 5.01,
+        "display": "5.01"
+      },
+      {
+        "label": "Jeddah",
+        "value": 1.841,
+        "display": "1.84"
+      },
+      {
+        "label": "Dammam",
+        "value": 0.69,
+        "display": "0.69"
+      },
+      {
+        "label": "Madinah",
+        "value": 0.567,
+        "display": "0.57"
+      },
+      {
+        "label": "Makkah",
+        "value": 0.553,
+        "display": "0.55"
+      }
+    ],
+    "highlight": 0
+  },
+  "takeaway": [
+    "Riyadh 36% + Jeddah 13% = 49% of ﷼13.9bn.",
+    "Size your market by city before you expand."
+  ],
+  "source": [
+    "Source: Saudi Central Bank (SAMA), weekly POS,",
+    "by city, 6–12 Dec 2026 (all sectors)"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

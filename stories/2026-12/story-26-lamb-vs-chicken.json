@@ -1,0 +1,59 @@
+{
+  "number": "26",
+  "kicker": "Meat prices",
+  "headline": "Lamb up 4%, chicken up under 1%",
+  "tiles": [
+    {
+      "value": "4.0",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "lamb, mutton & goat",
+      "color": "navy",
+      "icon": "food/steak"
+    },
+    {
+      "value": "0.9",
+      "prefix": "+",
+      "suffix": "%",
+      "label": "poultry",
+      "color": "copper",
+      "icon": "food/shawarma"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Poultry",
+        "value": 0.9,
+        "display": "0.9%"
+      },
+      {
+        "label": "Camel",
+        "value": 2.36,
+        "display": "2.4%"
+      },
+      {
+        "label": "Beef",
+        "value": 3.49,
+        "display": "3.5%"
+      },
+      {
+        "label": "Lamb & goat",
+        "value": 4.01,
+        "display": "4.0%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Lamb dishes cost more to make than last year.",
+    "Chicken specials protect your margin."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index (retail),",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}
