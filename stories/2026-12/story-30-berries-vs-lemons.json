@@ -1,0 +1,59 @@
+{
+  "number": "30",
+  "kicker": "Fruit prices",
+  "headline": "Berries +7.8%, lemons −9.5%",
+  "tiles": [
+    {
+      "value": "7.8",
+      "label": "fresh berries",
+      "color": "navy",
+      "icon": "food/cake",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "9.5",
+      "label": "fresh lemons",
+      "color": "copper",
+      "icon": "extras/orange-juice",
+      "prefix": "−",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Bananas",
+        "value": 2.43,
+        "display": "2.4%"
+      },
+      {
+        "label": "Oranges",
+        "value": 5.38,
+        "display": "5.4%"
+      },
+      {
+        "label": "Avocado",
+        "value": 7.24,
+        "display": "7.2%"
+      },
+      {
+        "label": "Berries",
+        "value": 7.78,
+        "display": "7.8%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Juice and dessert costs moved both ways.",
+    "Re-cost berry dishes; lemons got cheaper."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

@@ -1,0 +1,59 @@
+{
+  "number": "29",
+  "kicker": "Running costs",
+  "headline": "Diesel +7.7% in a year, petrol flat",
+  "tiles": [
+    {
+      "value": "7.7",
+      "label": "diesel",
+      "color": "navy",
+      "icon": "extras/delivery-scooter",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "0.2",
+      "label": "food delivery fees",
+      "color": "copper",
+      "icon": "restaurant/delivery-bag",
+      "prefix": "+",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Food delivery",
+        "value": 0.16,
+        "display": "0.2%"
+      },
+      {
+        "label": "Courier",
+        "value": 1.39,
+        "display": "1.4%"
+      },
+      {
+        "label": "Taxi",
+        "value": 3.82,
+        "display": "3.8%"
+      },
+      {
+        "label": "Diesel",
+        "value": 7.67,
+        "display": "7.7%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Supplier trucks run on diesel, not petrol.",
+    "Watch invoices for new delivery surcharges."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

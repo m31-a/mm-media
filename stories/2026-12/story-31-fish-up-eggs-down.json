@@ -1,0 +1,59 @@
+{
+  "number": "31",
+  "kicker": "Protein costs",
+  "headline": "Fish +3.2% in a year, eggs −5.2%",
+  "tiles": [
+    {
+      "value": "3.2",
+      "label": "fresh & frozen fish",
+      "color": "navy",
+      "icon": "food/fish",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "5.2",
+      "label": "eggs",
+      "color": "copper",
+      "icon": "extras/shopping-cart",
+      "prefix": "−",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Canned tuna",
+        "value": 0.13,
+        "display": "0.1%"
+      },
+      {
+        "label": "All food",
+        "value": 1.5,
+        "display": "1.5%"
+      },
+      {
+        "label": "Seafood",
+        "value": 2.46,
+        "display": "2.5%"
+      },
+      {
+        "label": "Fish",
+        "value": 3.21,
+        "display": "3.2%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Fish rose 2x faster than all food.",
+    "Egg dishes got cheaper to make."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index (retail),",
+    "Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

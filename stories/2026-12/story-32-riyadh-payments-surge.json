@@ -1,0 +1,64 @@
+{
+  "number": "32",
+  "kicker": "City growth",
+  "headline": "Riyadh: 19% more card payments",
+  "tiles": [
+    {
+      "value": "18.8",
+      "label": "card payments, Riyadh",
+      "color": "navy",
+      "icon": "restaurant/card-terminal",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "8.7",
+      "label": "card spending, Riyadh",
+      "color": "copper",
+      "icon": "finance/chart-up",
+      "prefix": "+",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Card payments, change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Madinah",
+        "value": 5.8,
+        "display": "5.8%"
+      },
+      {
+        "label": "Jeddah",
+        "value": 6.2,
+        "display": "6.2%"
+      },
+      {
+        "label": "Dammam",
+        "value": 7.1,
+        "display": "7.1%"
+      },
+      {
+        "label": "Makkah",
+        "value": 7.7,
+        "display": "7.7%"
+      },
+      {
+        "label": "Riyadh",
+        "value": 18.8,
+        "display": "18.8%"
+      }
+    ],
+    "highlight": 4
+  },
+  "takeaway": [
+    "More, smaller payments: avg ﷼59 vs ﷼65.",
+    "Fast, small-ticket sales matter more."
+  ],
+  "source": [
+    "Source: SAMA weekly POS, all sectors,",
+    "22 Nov–19 Dec 2026 vs same 4 weeks 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

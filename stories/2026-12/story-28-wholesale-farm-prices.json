@@ -1,0 +1,59 @@
+{
+  "number": "28",
+  "kicker": "Wholesale prices",
+  "headline": "Farm goods +6.9% at wholesale",
+  "tiles": [
+    {
+      "value": "6.9",
+      "label": "farm products, wholesale",
+      "color": "navy",
+      "icon": "extras/kitchen-scale",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "0.6",
+      "label": "menu prices, retail",
+      "color": "copper",
+      "icon": "restaurant/menu",
+      "prefix": "+",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Wholesale price change in a year · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "Grain mill",
+        "value": 0.9,
+        "display": "0.9%"
+      },
+      {
+        "label": "Meat, fish, veg",
+        "value": 1.8,
+        "display": "1.8%"
+      },
+      {
+        "label": "Live animals",
+        "value": 2.8,
+        "display": "2.8%"
+      },
+      {
+        "label": "Farm products",
+        "value": 6.9,
+        "display": "6.9%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Wholesale farm prices +6.9%; menus +0.6%.",
+    "Ask suppliers early about price changes."
+  ],
+  "source": [
+    "Source: GASTAT, Wholesale & Consumer Price",
+    "Index, Nov 2026 vs Nov 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

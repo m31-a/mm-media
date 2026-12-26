@@ -1,0 +1,59 @@
+{
+  "number": "33",
+  "kicker": "Year on year",
+  "headline": "Hotels −18%, restaurants +10%",
+  "tiles": [
+    {
+      "value": "9.6",
+      "label": "restaurants & cafés",
+      "color": "navy",
+      "icon": "restaurant/group-of-diners",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "17.6",
+      "label": "hotels",
+      "color": "copper",
+      "icon": "finance/chart-down",
+      "prefix": "−",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Card spending, 4 weeks · ﷼ billion",
+    "money": true,
+    "bars": [
+      {
+        "label": "Hotels 2025",
+        "value": 1.501,
+        "display": "1.50"
+      },
+      {
+        "label": "Hotels 2026",
+        "value": 1.236,
+        "display": "1.24"
+      },
+      {
+        "label": "Dining 2025",
+        "value": 6.861,
+        "display": "6.86"
+      },
+      {
+        "label": "Dining 2026",
+        "value": 7.522,
+        "display": "7.52"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Eating out grew while hotel spending fell.",
+    "Don't count on hotel guests to fill seats."
+  ],
+  "source": [
+    "Source: SAMA weekly POS, 22 Nov–19 Dec",
+    "2026 vs 23 Nov–20 Dec 2025"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}

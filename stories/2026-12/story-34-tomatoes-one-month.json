@@ -1,0 +1,59 @@
+{
+  "number": "34",
+  "kicker": "One month",
+  "headline": "Tomatoes +5.9% in just one month",
+  "tiles": [
+    {
+      "value": "5.9",
+      "label": "tomatoes, Oct→Nov",
+      "color": "navy",
+      "icon": "food/pizza",
+      "prefix": "+",
+      "suffix": "%"
+    },
+    {
+      "value": "0.8",
+      "label": "tomatoes, in a year",
+      "color": "copper",
+      "icon": "finance/calendar",
+      "prefix": "−",
+      "suffix": "%"
+    }
+  ],
+  "chart": {
+    "title": "Price change, Oct→Nov 2026 · %",
+    "money": false,
+    "bars": [
+      {
+        "label": "All food",
+        "value": 0.2,
+        "display": "0.2%"
+      },
+      {
+        "label": "Potatoes",
+        "value": 1.57,
+        "display": "1.6%"
+      },
+      {
+        "label": "Carrots",
+        "value": 2.27,
+        "display": "2.3%"
+      },
+      {
+        "label": "Tomatoes",
+        "value": 5.87,
+        "display": "5.9%"
+      }
+    ],
+    "highlight": 3
+  },
+  "takeaway": [
+    "Flat on the year, but big monthly swings.",
+    "Check produce prices every month."
+  ],
+  "source": [
+    "Source: GASTAT, Consumer Price Index,",
+    "Nov 2026 vs Oct 2026"
+  ],
+  "takeaway_icon": "extras/light-bulb"
+}
